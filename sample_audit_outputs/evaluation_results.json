@@ -1,0 +1,907 @@
+{
+  "verified": {
+    "per_dataset": {
+      "NSL-KDD": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "level"
+          ],
+          "CAT_COLS": [
+            "flag",
+            "protocol_type",
+            "service"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "level"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "flag",
+            "protocol_type",
+            "service"
+          ]
+        }
+      },
+      "UNSW-NB15": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "attack_cat",
+            "ct_ftp_cmd",
+            "id"
+          ],
+          "CAT_COLS": [
+            "proto",
+            "service",
+            "state"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "attack_cat",
+            "id"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "proto",
+            "service",
+            "state"
+          ]
+        }
+      },
+      "CIC-IDS2017": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "false_positives": [
+            "ece flag count",
+            "subflow fwd bytes"
+          ],
+          "false_negatives": []
+        },
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "avg fwd segment size",
+            "cwe flag count",
+            "ece flag count",
+            "fwd header length.1",
+            "subflow bwd packets",
+            "subflow fwd bytes",
+            "subflow fwd packets",
+            "syn flag count"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [],
+          "redundancy_cols": [
+            "avg fwd segment size",
+            "cwe flag count",
+            "fwd header length.1",
+            "subflow bwd packets",
+            "subflow fwd packets",
+            "syn flag count"
+          ],
+          "preference_cols": [],
+          "CAT_COLS": []
+        }
+      },
+      "CSE-CIC-IDS2018": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "false_positives": [],
+          "false_negatives": [
+            "dst ip",
+            "src ip"
+          ]
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [
+          "dst ip",
+          "src ip"
+        ],
+        "cat_cols_jaccard": 0.0,
+        "exact_cat_match": false,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [
+            "bwd seg size avg",
+            "ece flag cnt",
+            "flow id",
+            "fwd seg size avg",
+            "subflow bwd pkts",
+            "subflow fwd byts",
+            "subflow fwd pkts",
+            "syn flag cnt",
+            "timestamp"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "dst ip",
+            "flow id",
+            "src ip",
+            "timestamp"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "dst port",
+            "protocol"
+          ]
+        }
+      },
+      "BoT-IoT": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333,
+          "false_positives": [
+            "seq"
+          ],
+          "false_negatives": []
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 0.0,
+        "exact_cat_match": false,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [
+            "category",
+            "daddr",
+            "ltime",
+            "pkseqid",
+            "saddr",
+            "seq",
+            "stime",
+            "subcategory"
+          ],
+          "CAT_COLS": [
+            "flgs",
+            "proto",
+            "state"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "category",
+            "daddr",
+            "ltime",
+            "pkseqid",
+            "saddr",
+            "stime",
+            "subcategory"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [
+            "flgs",
+            "proto",
+            "state"
+          ],
+          "CAT_COLS": [
+            "dport",
+            "sport"
+          ]
+        }
+      },
+      "ToN-IoT": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 0.9583,
+        "exact_cat_match": false,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "dst_ip",
+            "src_ip",
+            "ssl_issuer",
+            "type"
+          ],
+          "CAT_COLS": [
+            "conn_state",
+            "dns_aa",
+            "dns_query",
+            "dns_ra",
+            "dns_rd",
+            "dns_rejected",
+            "http_method",
+            "http_orig_mime_types",
+            "http_resp_mime_types",
+            "http_trans_depth",
+            "http_uri",
+            "http_user_agent",
+            "http_version",
+            "proto",
+            "service",
+            "ssl_cipher",
+            "ssl_established",
+            "ssl_resumed",
+            "ssl_subject",
+            "ssl_version",
+            "weird_addl",
+            "weird_name",
+            "weird_notice"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "dst_ip",
+            "src_ip",
+            "type"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "conn_state",
+            "dns_aa",
+            "dns_query",
+            "dns_ra",
+            "dns_rd",
+            "dns_rejected",
+            "http_method",
+            "http_orig_mime_types",
+            "http_resp_mime_types",
+            "http_trans_depth",
+            "http_uri",
+            "http_user_agent",
+            "http_version",
+            "proto",
+            "service",
+            "ssl_cipher",
+            "ssl_established",
+            "ssl_issuer",
+            "ssl_resumed",
+            "ssl_subject",
+            "ssl_version",
+            "weird_addl",
+            "weird_name",
+            "weird_notice"
+          ]
+        }
+      },
+      "HIKARI-2021": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "false_positives": [],
+          "false_negatives": [
+            "unnamed: 0.1"
+          ]
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [
+          "unnamed: 0.1"
+        ],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [
+            "originh",
+            "responh",
+            "traffic_category",
+            "uid",
+            "unnamed: 0",
+            "unnamed: 0.1"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "originh",
+            "responh",
+            "traffic_category",
+            "uid",
+            "unnamed: 0",
+            "unnamed: 0.1"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": []
+        }
+      },
+      "CICIoT2023": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
+          "false_positives": [
+            "ack_count",
+            "ack_flag_number",
+            "max",
+            "min",
+            "number",
+            "time_to_live"
+          ],
+          "false_negatives": []
+        },
+        "redundancy_detection": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [
+            "ack_count",
+            "ack_flag_number",
+            "llc",
+            "max",
+            "min",
+            "number",
+            "time_to_live",
+            "tot size"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [],
+          "redundancy_cols": [
+            "llc",
+            "tot size"
+          ],
+          "preference_cols": [],
+          "CAT_COLS": []
+        }
+      }
+    },
+    "aggregate": {
+      "datasets_scored": 8,
+      "micro_precision": 0.7407,
+      "micro_recall": 0.8696,
+      "micro_f1": 0.8,
+      "exact_config_match_rate": 0.375,
+      "total_tp": 20,
+      "total_fp": 7,
+      "total_fn": 3
+    }
+  },
+  "mock": {
+    "per_dataset": {
+      "NSL-KDD": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positives": [],
+          "false_negatives": [
+            "level"
+          ]
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [
+          "level"
+        ],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [],
+          "CAT_COLS": [
+            "flag",
+            "protocol_type",
+            "service"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "level"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "flag",
+            "protocol_type",
+            "service"
+          ]
+        }
+      },
+      "UNSW-NB15": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "attack_cat",
+            "ct_ftp_cmd",
+            "id"
+          ],
+          "CAT_COLS": [
+            "proto",
+            "service",
+            "state"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "attack_cat",
+            "id"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "proto",
+            "service",
+            "state"
+          ]
+        }
+      },
+      "CIC-IDS2017": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "false_positives": [
+            "ece flag count",
+            "subflow fwd bytes"
+          ],
+          "false_negatives": []
+        },
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "avg fwd segment size",
+            "cwe flag count",
+            "ece flag count",
+            "fwd header length.1",
+            "subflow bwd packets",
+            "subflow fwd bytes",
+            "subflow fwd packets",
+            "syn flag count"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [],
+          "redundancy_cols": [
+            "avg fwd segment size",
+            "cwe flag count",
+            "fwd header length.1",
+            "subflow bwd packets",
+            "subflow fwd packets",
+            "syn flag count"
+          ],
+          "preference_cols": [],
+          "CAT_COLS": []
+        }
+      },
+      "CSE-CIC-IDS2018": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 0.0,
+        "exact_cat_match": false,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "dst ip",
+            "flow id",
+            "src ip",
+            "timestamp"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "dst ip",
+            "flow id",
+            "src ip",
+            "timestamp"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "dst port",
+            "protocol"
+          ]
+        }
+      },
+      "BoT-IoT": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8333,
+          "recall": 0.7143,
+          "f1": 0.7692,
+          "false_positives": [
+            "seq"
+          ],
+          "false_negatives": [
+            "category",
+            "subcategory"
+          ]
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [
+          "category",
+          "subcategory"
+        ],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 0.0,
+        "exact_cat_match": false,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [
+            "daddr",
+            "ltime",
+            "pkseqid",
+            "saddr",
+            "seq",
+            "stime"
+          ],
+          "CAT_COLS": [
+            "category",
+            "flgs",
+            "proto",
+            "state",
+            "subcategory"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "category",
+            "daddr",
+            "ltime",
+            "pkseqid",
+            "saddr",
+            "stime",
+            "subcategory"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [
+            "flgs",
+            "proto",
+            "state"
+          ],
+          "CAT_COLS": [
+            "dport",
+            "sport"
+          ]
+        }
+      },
+      "ToN-IoT": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 0.9583,
+        "exact_cat_match": false,
+        "exact_leakage_match": true,
+        "predicted": {
+          "DROP_COLS": [
+            "dst_ip",
+            "src_ip",
+            "ssl_issuer",
+            "type"
+          ],
+          "CAT_COLS": [
+            "conn_state",
+            "dns_aa",
+            "dns_query",
+            "dns_ra",
+            "dns_rd",
+            "dns_rejected",
+            "http_method",
+            "http_orig_mime_types",
+            "http_resp_mime_types",
+            "http_trans_depth",
+            "http_uri",
+            "http_user_agent",
+            "http_version",
+            "proto",
+            "service",
+            "ssl_cipher",
+            "ssl_established",
+            "ssl_resumed",
+            "ssl_subject",
+            "ssl_version",
+            "weird_addl",
+            "weird_name",
+            "weird_notice"
+          ]
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "dst_ip",
+            "src_ip",
+            "type"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": [
+            "conn_state",
+            "dns_aa",
+            "dns_query",
+            "dns_ra",
+            "dns_rd",
+            "dns_rejected",
+            "http_method",
+            "http_orig_mime_types",
+            "http_resp_mime_types",
+            "http_trans_depth",
+            "http_uri",
+            "http_user_agent",
+            "http_version",
+            "proto",
+            "service",
+            "ssl_cipher",
+            "ssl_established",
+            "ssl_issuer",
+            "ssl_resumed",
+            "ssl_subject",
+            "ssl_version",
+            "weird_addl",
+            "weird_name",
+            "weird_notice"
+          ]
+        }
+      },
+      "HIKARI-2021": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "false_positives": [],
+          "false_negatives": [
+            "unnamed: 0.1"
+          ]
+        },
+        "redundancy_detection": null,
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [
+          "unnamed: 0.1"
+        ],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [
+            "originh",
+            "responh",
+            "traffic_category",
+            "uid",
+            "unnamed: 0",
+            "unnamed: 0.1"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [
+            "originh",
+            "responh",
+            "traffic_category",
+            "uid",
+            "unnamed: 0",
+            "unnamed: 0.1"
+          ],
+          "redundancy_cols": [],
+          "preference_cols": [],
+          "CAT_COLS": []
+        }
+      },
+      "CICIoT2023": {
+        "status": "OK",
+        "leakage_detection": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
+          "false_positives": [
+            "time_to_live"
+          ],
+          "false_negatives": []
+        },
+        "redundancy_detection": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "misrouted_to_cat_cols": [],
+        "missed_entirely": [],
+        "cat_cols_jaccard": 1.0,
+        "exact_cat_match": true,
+        "exact_leakage_match": false,
+        "predicted": {
+          "DROP_COLS": [
+            "llc",
+            "time_to_live",
+            "tot size"
+          ],
+          "CAT_COLS": []
+        },
+        "ground_truth": {
+          "leakage_cols": [],
+          "redundancy_cols": [
+            "llc",
+            "tot size"
+          ],
+          "preference_cols": [],
+          "CAT_COLS": []
+        }
+      }
+    },
+    "aggregate": {
+      "datasets_scored": 8,
+      "micro_precision": 0.9048,
+      "micro_recall": 0.8261,
+      "micro_f1": 0.8636,
+      "exact_config_match_rate": 0.25,
+      "total_tp": 19,
+      "total_fp": 2,
+      "total_fn": 4
+    }
+  }
+}

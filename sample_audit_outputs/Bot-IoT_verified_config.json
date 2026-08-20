@@ -1,0 +1,34 @@
+{
+  "DATASET": "Bot-IoT",
+  "LABEL_COL": "attack",
+  "LABEL_MAP": "direct",
+  "BENIGN_TOKEN": null,
+  "DROP_COLS": [
+    "category",
+    "daddr",
+    "ltime",
+    "pkSeqID",
+    "saddr",
+    "seq",
+    "stime",
+    "subcategory"
+  ],
+  "CAT_COLS": [
+    "flgs",
+    "proto",
+    "state"
+  ],
+  "leakage_columns": [
+    "category",
+    "daddr",
+    "ltime",
+    "pkSeqID",
+    "saddr",
+    "seq",
+    "stime",
+    "subcategory"
+  ],
+  "duplicate_columns": [],
+  "verifier_rejected_llm_flags": [],
+  "warnings_for_human_review": []
+}
