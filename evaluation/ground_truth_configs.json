@@ -1,0 +1,208 @@
+{
+  "_meta": {
+    "description": "Manual leakage-audit ground truth for the 8 IDS datasets in the IDS-ReComm knowledge base. These configurations were determined manually and independently, BEFORE the automated audit agent existed, and are the configurations actually used to produce the knowledge base experiment results. They are therefore the authoritative reference against which the audit agent is evaluated. The manual-audit-first ordering ensures the evaluation is not circular (ground truth is not derived from agent output).",
+    "label_note": "DROP_COLS lists columns removed for leakage or identifier reasons. It does NOT include the label column itself, which preprocess() removes separately after binarisation.",
+    "column_name_note": "Some datasets have leading/trailing spaces in column names as shipped (e.g. CIC-IDS2017 ' Fwd Header Length.1'). These are preserved exactly as they appear in the raw CSVs.",
+    "defect_class_note": "DROP_COLS decomposes into three classes scored separately: 'leakage_cols' (label-derived/identifier/timestamp \u2014 the agent's primary target); 'redundancy_cols' (identical-value duplicate columns, caught by the profiler's duplicate detector, e.g. CIC-IDS2017 ' Fwd Header Length.1'); and 'preference_cols' (columns dropped by analyst preference where an equivalent encoding is retained, e.g. BoT-IoT string 'proto' when 'proto_number' is kept \u2014 these have no objective ground truth and are EXCLUDED from precision/recall scoring).",
+    "cicids2017_note": "redundancy_cols = 6 columns, full-data confirmed on all 2,830,743 rows (rtol=1e-6). Manual audit had found only 1 (' Fwd Header Length.1'). Includes two documented CICFlowMeter flag-assignment duplicates (' SYN Flag Count'=='Fwd PSH Flags'; ' CWE Flag Count'==' Fwd URG Flags'). Two candidates rejected on full data: ' Subflow Fwd Bytes' (1 row differs by a genuine ~30000 value, not float precision) and ' ECE Flag Count' (3 rows differ, flag 1 vs 0).",
+    "ciciot2023_note": "redundancy_cols = 2 columns (LLC==IPv, 'Tot size'==AVG), full-data confirmed identical on all 45,019,234 rows. The manual audit found NO defects in CICIoT2023; the automated agent discovered these previously-undocumented duplicate pairs. Leakage set remains empty."
+  },
+  "datasets": {
+    "NSL-KDD": {
+      "LABEL_COL": "attack",
+      "LABEL_MAP": "binary",
+      "DROP_COLS": [
+        "level"
+      ],
+      "CAT_COLS": [
+        "protocol_type",
+        "service",
+        "flag"
+      ],
+      "leakage_cols": [
+        "level"
+      ],
+      "redundancy_cols": [],
+      "preference_cols": []
+    },
+    "UNSW-NB15": {
+      "LABEL_COL": "label",
+      "LABEL_MAP": "direct",
+      "DROP_COLS": [
+        "id",
+        "attack_cat"
+      ],
+      "CAT_COLS": [
+        "proto",
+        "service",
+        "state"
+      ],
+      "leakage_cols": [
+        "id",
+        "attack_cat"
+      ],
+      "redundancy_cols": [],
+      "preference_cols": []
+    },
+    "CIC-IDS2017": {
+      "LABEL_COL": "Label",
+      "LABEL_MAP": "benign_zero",
+      "DROP_COLS": [
+        " Avg Fwd Segment Size",
+        " CWE Flag Count",
+        " Fwd Header Length.1",
+        " SYN Flag Count",
+        " Subflow Bwd Packets",
+        "Subflow Fwd Packets"
+      ],
+      "CAT_COLS": [],
+      "redundancy_cols": [
+        " Avg Fwd Segment Size",
+        " CWE Flag Count",
+        " Fwd Header Length.1",
+        " SYN Flag Count",
+        " Subflow Bwd Packets",
+        "Subflow Fwd Packets"
+      ],
+      "leakage_cols": [],
+      "preference_cols": []
+    },
+    "CSE-CIC-IDS2018": {
+      "LABEL_COL": "Label",
+      "LABEL_MAP": "benign_zero",
+      "DROP_COLS": [
+        "Flow ID",
+        "Src IP",
+        "Dst IP",
+        "Timestamp"
+      ],
+      "CAT_COLS": [
+        "Dst Port",
+        "Protocol"
+      ],
+      "leakage_cols": [
+        "Flow ID",
+        "Src IP",
+        "Dst IP",
+        "Timestamp"
+      ],
+      "redundancy_cols": [],
+      "preference_cols": []
+    },
+    "BoT-IoT": {
+      "LABEL_COL": "attack",
+      "LABEL_MAP": "direct",
+      "DROP_COLS": [
+        "category",
+        "subcategory",
+        "pkSeqID",
+        "saddr",
+        "daddr",
+        "stime",
+        "ltime",
+        "flgs",
+        "proto",
+        "state"
+      ],
+      "CAT_COLS": [
+        "sport",
+        "dport"
+      ],
+      "redundancy_cols": [],
+      "preference_cols": [
+        "flgs",
+        "proto",
+        "state"
+      ],
+      "leakage_cols": [
+        "category",
+        "subcategory",
+        "pkSeqID",
+        "saddr",
+        "daddr",
+        "stime",
+        "ltime"
+      ]
+    },
+    "ToN-IoT": {
+      "LABEL_COL": "label",
+      "LABEL_MAP": "direct",
+      "DROP_COLS": [
+        "type",
+        "src_ip",
+        "dst_ip"
+      ],
+      "CAT_COLS": [
+        "proto",
+        "service",
+        "conn_state",
+        "dns_query",
+        "dns_AA",
+        "dns_RD",
+        "dns_RA",
+        "dns_rejected",
+        "ssl_version",
+        "ssl_cipher",
+        "ssl_resumed",
+        "ssl_established",
+        "ssl_subject",
+        "ssl_issuer",
+        "http_trans_depth",
+        "http_method",
+        "http_uri",
+        "http_version",
+        "http_user_agent",
+        "http_orig_mime_types",
+        "http_resp_mime_types",
+        "weird_name",
+        "weird_addl",
+        "weird_notice"
+      ],
+      "leakage_cols": [
+        "type",
+        "src_ip",
+        "dst_ip"
+      ],
+      "redundancy_cols": [],
+      "preference_cols": []
+    },
+    "HIKARI-2021": {
+      "LABEL_COL": "Label",
+      "LABEL_MAP": "nonzero_one",
+      "DROP_COLS": [
+        "traffic_category",
+        "uid",
+        "originh",
+        "responh",
+        "Unnamed: 0",
+        "Unnamed: 0.1"
+      ],
+      "CAT_COLS": [],
+      "leakage_cols": [
+        "traffic_category",
+        "uid",
+        "originh",
+        "responh",
+        "Unnamed: 0",
+        "Unnamed: 0.1"
+      ],
+      "redundancy_cols": [],
+      "preference_cols": []
+    },
+    "CICIoT2023": {
+      "LABEL_COL": "Label",
+      "LABEL_MAP": "benign_zero",
+      "DROP_COLS": [
+        "LLC",
+        "Tot size"
+      ],
+      "CAT_COLS": [],
+      "leakage_cols": [],
+      "redundancy_cols": [
+        "LLC",
+        "Tot size"
+      ],
+      "preference_cols": []
+    }
+  }
+}
