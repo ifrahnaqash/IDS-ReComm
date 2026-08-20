@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or knowledge base, please cite the paper below."
+title: "IDS-ReComm: A Self-Extending, LLM-Augmented Knowledge-Driven Recommendation Framework for Intrusion Detection System Dataset-Model-Feature Configuration"
+authors:
+  - family-names: Sanober
+    given-names: Ifrah
+    email: ifrah_2022phacse007@nitsri.ac.in
+    affiliation: "National Institute of Technology Srinagar"
+  - family-names: Mir
+    given-names: "Roohie Naaz"
+    email: naaz310@nitsri.ac.in
+    affiliation: "National Institute of Technology Srinagar"
+date-released: 2026-01-01
+license: MIT
+repository-code: "https://github.com/ifrah-sanober/IDS-ReComm"
+version: "1.0.0"
+preferred-citation:
+  type: article
+  title: "IDS-ReComm: A Self-Extending, LLM-Augmented Knowledge-Driven Recommendation Framework for Intrusion Detection System Dataset-Model-Feature Configuration"
+  authors:
+    - family-names: Sanober
+      given-names: Ifrah
+    - family-names: Mir
+      given-names: "Roohie Naaz"
+  year: 2026
+  notes: "Manuscript under review"
