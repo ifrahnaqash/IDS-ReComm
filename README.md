@@ -27,10 +27,15 @@ IDS-ReComm/
 │   └── IDS-ReComm.ipynb         # Knowledge base builder + recommendation engine
 ├── experiments/
 │   └── 01_NSL_KDD_experiments.ipynb   # Example per-dataset experiment notebook
+│   ├─ 02_UNSW_NB15_experiments.ipynb
+│   ├─ 03_CIC_IDS2017_experiments.ipynb
+│   ├─ 04_HIKARI_2021_experiments.ipynb
+│   ├─ 05_CSE-CIC_IDS2018_experiments.ipynb
+│   ├─ 06_TON_IOT_experiments.ipynb
+│   ├─ 07_BOT_IOT_experiments.ipynb
+│   ├─ 08_CICIoT2023_experiments.ipynb
 ├── sample_audit_outputs/        # Real audit-agent outputs referenced in the paper
-├── figures/                     # Vector figures (PDF) used in the manuscript
-├── docs/
-│   └── IDS-ReComm_preprint.pdf  # Manuscript preprint
+├── figures/                     # Vector figures used in the manuscript
 ├── requirements.txt
 ├── CITATION.cff
 └── LICENSE
