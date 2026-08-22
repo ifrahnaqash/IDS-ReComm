@@ -1,5 +1,7 @@
 # IDS-ReComm
 
+**Repository:** https://github.com/ifrahnaqash/IDS-ReComm
+
 **A self-extending, LLM-augmented knowledge-driven recommendation framework for Intrusion Detection System dataset–model–feature configuration.**
 
 This repository accompanies the paper *"IDS-ReComm: A Self-Extending, LLM-Augmented Knowledge-Driven Recommendation Framework for Intrusion Detection System Dataset–Model–Feature Configuration"* (Sanober & Mir, under review). It contains:
@@ -27,15 +29,10 @@ IDS-ReComm/
 │   └── IDS-ReComm.ipynb         # Knowledge base builder + recommendation engine
 ├── experiments/
 │   └── 01_NSL_KDD_experiments.ipynb   # Example per-dataset experiment notebook
-│   ├─ 02_UNSW_NB15_experiments.ipynb
-│   ├─ 03_CIC_IDS2017_experiments.ipynb
-│   ├─ 04_HIKARI_2021_experiments.ipynb
-│   ├─ 05_CSE-CIC_IDS2018_experiments.ipynb
-│   ├─ 06_TON_IOT_experiments.ipynb
-│   ├─ 07_BOT_IOT_experiments.ipynb
-│   ├─ 08_CICIoT2023_experiments.ipynb
 ├── sample_audit_outputs/        # Real audit-agent outputs referenced in the paper
-├── figures/                     # Vector figures used in the manuscript
+├── figures/                     # Vector figures (PDF) used in the manuscript
+├── docs/
+│   └── IDS-ReComm_preprint.pdf  # Manuscript preprint
 ├── requirements.txt
 ├── CITATION.cff
 └── LICENSE
