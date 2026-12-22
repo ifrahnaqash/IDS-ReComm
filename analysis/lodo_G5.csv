@@ -1,0 +1,9 @@
+held_out,oracle_mcc,recommender_regret,recommender_cfg,recommender_why,always_rf_regret,always_rf_cfg,always_rf_why,most_frequent_regret,most_frequent_cfg,most_frequent_why,literature_regret,literature_cfg,literature_why,random_regret
+Bot-IoT,0.9982,0.0125,RF|top_20|smote,ToN-IoT,0.0036,RF|all|none,fixed rule,0.0036,RF|top_20|none,2/7 datasets,0.0036,RF|all|none,convention,0.0493
+CIC-IDS2017,0.9966,0.0075,KNN|top_10|smote,HIKARI-2021,0.0006,RF|all|none,fixed rule,0.0007,RF|all|smote,2/7 datasets,0.0006,RF|all|none,convention,0.1017
+CICIoT2023,0.8338,0.0208,RF|all|smote,UNSW-NB15,0.0025,RF|all|none,fixed rule,0.0208,RF|all|smote,2/7 datasets,0.0025,RF|all|none,convention,0.0884
+CSE-CIC-IDS2018,0.9402,0.0003,RF|top_20|none,CIC-IDS2017,0.0015,RF|all|none,fixed rule,0.0087,RF|all|smote,2/7 datasets,0.0015,RF|all|none,convention,0.1222
+HIKARI-2021,0.5302,0.011,RF|top_20|none,CIC-IDS2017,0.0108,RF|all|none,fixed rule,0.0073,RF|all|smote,2/7 datasets,0.0108,RF|all|none,convention,0.0969
+NSL-KDD,0.6861,0.0617,RF|top_20|smote,ToN-IoT,0.0464,RF|all|none,fixed rule,0.0437,RF|all|smote,2/7 datasets,0.0464,RF|all|none,convention,0.0628
+ToN-IoT,0.9978,0.0253,LSTM|top_20|none,NSL-KDD,0.0003,RF|all|none,fixed rule,0.0001,RF|all|smote,2/7 datasets,0.0003,RF|all|none,convention,0.0525
+UNSW-NB15,0.6912,0.0181,RF|top_20|none,CICIoT2023,0.0054,RF|all|none,fixed rule,0.0181,RF|top_20|none,2/7 datasets,0.0054,RF|all|none,convention,0.0932
