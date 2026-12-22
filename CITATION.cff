@@ -1,26 +1,47 @@
 cff-version: 1.2.0
-message: "If you use this software or knowledge base, please cite the paper below."
-title: "IDS-ReComm: A Self-Extending, LLM-Augmented Knowledge-Driven Recommendation Framework for Intrusion Detection System Dataset-Model-Feature Configuration"
+message: "If you use this software or knowledge base, please cite the published paper below."
+title: "IDS-ReComm: recommendation engine and LLM-augmented dataset audit agent for intrusion-detection benchmarks"
+abstract: >-
+  A knowledge-driven recommendation engine for intrusion-detection
+  dataset-model-feature selection, and a four-stage, LLM-augmented dataset
+  audit agent that extends its knowledge base. This repository supports the
+  implementation study; the earlier evaluation paper has its own repository,
+  ids-recomm-evaluation.
 authors:
   - family-names: Sanober
     given-names: Ifrah
+    orcid: "https://orcid.org/0000-0002-6860-2425"
     email: ifrah_2022phacse007@nitsri.ac.in
     affiliation: "National Institute of Technology Srinagar"
   - family-names: Mir
     given-names: "Roohie Naaz"
+    orcid: "https://orcid.org/0000-0002-6460-0684"
     email: naaz310@nitsri.ac.in
     affiliation: "National Institute of Technology Srinagar"
-date-released: 2026-01-01
 license: MIT
 repository-code: "https://github.com/ifrahnaqash/IDS-ReComm"
-version: "1.0.0"
+type: software
+keywords:
+  - intrusion detection
+  - benchmark datasets
+  - data leakage
+  - algorithm selection
+  - Matthews correlation coefficient
+  - reproducibility
 preferred-citation:
   type: article
-  title: "IDS-ReComm: A Self-Extending, LLM-Augmented Knowledge-Driven Recommendation Framework for Intrusion Detection System Dataset-Model-Feature Configuration"
+  title: "A Comprehensive Evaluation of IDS Datasets and Models with a Derived Framework for Informed Dataset Selection: IDS-ReComm"
   authors:
     - family-names: Sanober
       given-names: Ifrah
+      orcid: "https://orcid.org/0000-0002-6860-2425"
     - family-names: Mir
       given-names: "Roohie Naaz"
+      orcid: "https://orcid.org/0000-0002-6460-0684"
+  journal: "Advances in Computing and Engineering"
+  volume: 6
+  issue: 2
+  start: 288
+  end: 307
   year: 2026
-  notes: "Manuscript under review"
+  doi: "10.21622/ACE.2026.06.2.2333"

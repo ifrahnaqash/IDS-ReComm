@@ -1,101 +1,186 @@
 # IDS-ReComm
 
-**Repository:** https://github.com/ifrahnaqash/IDS-ReComm
+A knowledge-driven recommendation engine for intrusion-detection
+dataset–model–feature selection, and an LLM-augmented dataset audit agent that
+extends its knowledge base.
 
-**A self-extending, LLM-augmented knowledge-driven recommendation framework for Intrusion Detection System dataset–model–feature configuration.**
+This repository supports two papers.
 
-This repository accompanies the paper *"IDS-ReComm: A Self-Extending, LLM-Augmented Knowledge-Driven Recommendation Framework for Intrusion Detection System Dataset–Model–Feature Configuration"* (Sanober & Mir, under review). It contains:
+This repository holds the **implementation study**: a knowledge base of 1,368
+runs across eight benchmarks, the recommendation engine measured against it, and
+the audit agent.
 
-1. **A recommendation engine** that selects dataset–model–feature configurations from an empirical knowledge base of 480 evaluated configurations spanning eight benchmark IDS datasets and ten machine-learning/deep-learning models, scored against six deployment-oriented goal profiles.
-2. **A four-stage, LLM-augmented dataset audit agent** that makes the knowledge base self-extending: it audits a new, previously unseen dataset for label leakage, identifier columns, and feature redundancy with no manual analysis, using a locally-hosted LLM (Qwen2.5-14B via [Ollama](https://ollama.com)) under a "propose-then-verify" design in which no LLM classification affects the final configuration without independent empirical or structural corroboration.
+The earlier evaluation paper has its own repository.
+
+| Paper | Repository |
+|---|---|
+| Sanober & Mir, *A Comprehensive Evaluation of IDS Datasets and Models with a Derived Framework for Informed Dataset Selection: IDS-ReComm*, Advances in Computing and Engineering 6(2):288–307, 2026. [doi:10.21622/ACE.2026.06.2.2333](https://doi.org/10.21622/ACE.2026.06.2.2333) | [ids-recomm-evaluation](https://github.com/ifrahnaqash/ids-recomm-evaluation) |
+| The implementation study described below | this repository |
+
+The two studies use different grids and are not comparable run for run. The
+earlier one covers four datasets, ten models, six configurations and five seeds,
+1,500 runs in total, and reports PR-AUC among its metrics. This one covers eight
+datasets, ten models, six configurations and three seeds, 1,368 runs, and adopts
+MCC as its primary metric for the reason set out in the paper.
 
 ---
 
-## Repository structure
+## What the implementation paper measures
+
+A knowledge base of **1,368 runs over 456 configurations** (450 rankable after
+a validity gate), spanning **eight benchmarks**, **ten model families**, three
+feature regimes, two balancing strategies and three seeds per configuration.
+
+Three results come out of it:
+
+1. **Apparent benchmark saturation under PR-AUC is a prevalence artefact.** On
+   Bot-IoT all 162 runs sit at the PR-AUC ceiling, spanning 0.0001, while the
+   same benchmark's 48 rankable configurations span 0.4590 under MCC.
+2. **Cross-dataset configuration transfer does not beat a fixed rule.** Mean
+   leave-one-dataset-out regret is 0.0197 MCC for the recommender against
+   0.0089 for always using a random forest on all features without resampling.
+   An oracle donor choice reaches 0.0038, so the evidence base holds the
+   information and the selection function fails to retrieve it.
+3. **The language-model stage has no measurable marginal contribution here.**
+   The agent recovers all 23 leakage columns in a frozen manual audit plus one
+   the audit missed, but an LLM-off arm reproduces its output byte-identically
+   on all eight benchmarks.
+
+---
+
+## Layout
 
 ```
 IDS-ReComm/
-├── audit_agent/                 # The self-extending dataset audit agent
-│   ├── profiler_core.py         # Stage 1: deterministic schema profiler
-│   ├── llm_auditor_core.py      # Stage 2: LLM semantic auditor (Ollama)
-│   ├── verifier_core.py         # Stage 3: empirical verifier
-│   ├── dataset_audit_agent.ipynb  # End-to-end orchestration notebook
-│   ├── evaluation/
-│   │   ├── ground_truth_configs.json  # Frozen manual leakage audit (7 datasets)
-│   │   ├── confirm_duplicates.py      # Stage 4: full-data duplicate confirmation
-│   │   └── evaluate_agent.py          # Scores agent output against ground truth
-│   └── README.md                # Version history (v4–v12) and design notes
-├── recommendation_engine/
-│   └── IDS-ReComm.ipynb         # Knowledge base builder + recommendation engine
-├── experiments/                 # per-dataset experiment notebook
-│   └── 01_NSL_KDD_experiments.ipynb   
-│   ├── 02_UNSW_NB15_experiments.ipynb
-│   ├── 03_CIC_IDS2017_experiments.ipynb
-│   ├── 04_HIKARI_2021_experiments.ipynb
-│   ├── 05_CSE_CIC_IDS2018_experiments.ipynb
-│   ├── 06_TON_IOT_experiments.ipynb
-│   ├── 07_BOT_IOT_experiments.ipynb
-│   ├── 08_CICIoT2023_experiments.ipynb   
-├── sample_audit_outputs/        # Real audit-agent outputs referenced in the paper
-├── figures/                     # Vector figures (PDF) used in the manuscript
-├── requirements.txt
-├── CITATION.cff
-└── LICENSE
+├── audit_agent/              Four-stage dataset audit agent
+│   ├── profiler_core.py        Stage 1  deterministic schema profiler
+│   ├── llm_auditor_core.py     Stage 2  LLM semantic auditor (Ollama)
+│   ├── verifier_core.py        Stage 3  empirical verifier  [MCC probe]
+│   ├── run_audit_batch.py      batch driver: --llm-off, --holdout
+│   ├── prompt_variants.py      primed / de-primed prompts for the control
+│   ├── dataset_audit_agent.ipynb
+│   ├── patches/                the applied patches, kept as provenance
+│   └── evaluation/
+│       ├── ground_truth_configs.json   frozen pre-agent manual audit
+│       ├── evaluate_agent_v2.py        scoring against that ground truth
+│       ├── diff_audit_configs.py       compares two audit runs
+│       ├── confirm_duplicates.py       Stage 4 full-data confirmation
+│       └── provenance/                 record of one ground-truth edit
+├── knowledge_base/           Building the 1,368-run knowledge base
+│   ├── runner.py, build_kb.py, config.py
+│   ├── exclusion_ledger.csv    the 24 excluded configurations and why
+│   ├── dataset_properties.csv  the measured properties Stage A scores
+│   └── pipeline_keep.json
+├── recommendation_engine/    Two-stage recommender
+│   ├── recommend.py            Stage A suitability, Stage B ranking
+│   ├── goal_profiles.json      G1–G6, G2c, G3c, G4c
+│   ├── sensitivity.py          Dirichlet weight perturbation
+│   └── IDS-ReComm.ipynb
+├── analysis/                 Every measurement reported in the paper
+│   ├── lodo.py, lodo_robustness.py        Section 5.2
+│   ├── mc2_saturation.py                  Section 5.1
+│   ├── hikari_label_ceiling.py            Section 5.6
+│   ├── ciciot2023_full_duplicate_rate.py  Section 5.5
+│   ├── measure_duplicate_rates_final.py   Section 5.5
+│   ├── dup_convention_check.py            counting conventions
+│   ├── dtype_consistency_check.py         dtype unification
+│   └── cic2017_*.py                       CICFlowMeter checks
+├── experiments/              Per-dataset experiment notebooks (8)
+├── figures/                  Manuscript figures; ace_paper/ holds the old set
+└── sample_audit_outputs/     Real agent outputs referenced in the paper
 ```
 
 ---
 
-## Quickstart
-
-### Recommendation engine
-Open `recommendation_engine/IDS-ReComm.ipynb`. It expects a knowledge-base CSV (`ids_recomm_kb.csv`) built by running the per-dataset experiment notebooks in `experiments/` (one shown here as an example; the full set covers all eight datasets described in the paper). Configure a goal profile (G1–G6), optional deployment-context filter, and run the notebook to get Top-N recommendations.
+## Reproducing the results
 
 ### Audit agent
+
 ```bash
 pip install -r requirements.txt
-# Install Ollama (https://ollama.com) and pull the model:
-ollama pull qwen2.5:14b
+ollama pull qwen2.5:14b          # https://ollama.com
+python audit_agent/run_audit_batch.py --dataset NSL-KDD
 ```
-Open `audit_agent/dataset_audit_agent.ipynb`, set `DATA_PATH` to your dataset (a single CSV, a directory of CSVs, or a glob pattern), and run all cells. Set `MOCK_LLM = True` to test the deterministic stages without Ollama. Outputs land in `audit_outputs/`: a schema profile, a verified configuration (`DROP_COLS`/`CAT_COLS`), and a markdown audit report with per-column rationale.
 
-To evaluate the agent against the frozen manual ground truth:
+`--llm-off` removes the language-model stage and runs the deterministic path
+alone; `--holdout` re-profiles on a stratified 80% partition. Score a run
+against the frozen manual audit with:
+
 ```bash
-python audit_agent/evaluation/confirm_duplicates.py --config_dir <your_verified_configs> --data_map data_paths.json
-python audit_agent/evaluation/evaluate_agent.py --ground_truth audit_agent/evaluation/ground_truth_configs.json --verified_dir <your_verified_configs>
+python audit_agent/evaluation/evaluate_agent_v2.py \
+    --ground_truth audit_agent/evaluation/ground_truth_configs.json \
+    --verified_dir <your_verified_configs>
 ```
+
+### The probe metric
+
+Stage 3 scores its single-column probe with **MCC**, treating a column as
+label-determining above 0.95 and suspicious above 0.70. It does not use $F_1$.
+On a majority-attack benchmark a constant predictor attains
+$F_1 = 2\pi/(\pi+1)$, which is 0.9847 at CICIoT2023's prevalence and 0.9999 at
+Bot-IoT's, so an $F_1$ threshold near unity certifies every column. MCC is zero
+for a constant predictor at every prevalence. The superseded $F_1$ thresholds
+are retained in the source as `STRONG_T_F1_LEGACY` / `WEAK_T_F1_LEGACY` for
+reference only.
+
+`verifier_core.py` has a self-test that exercises this and the other two
+corrections:
+
+```bash
+python audit_agent/verifier_core.py
+```
+
+### Recommendation engine
+
+```bash
+python recommendation_engine/recommend.py --goal G5 --top 5
+python analysis/lodo.py --goal G5
+```
+
+Both read `knowledge_base/kb_configs.csv`. See **PENDING_UPLOAD.md** for the
+data files not yet in this repository.
 
 ---
 
-## Design principle: "the LLM proposes, the empirical verifier disposes"
+## Design principle: the model proposes, the verifier disposes
 
-No configuration change is accepted on the LLM's classification alone. Every leakage claim is confirmed either empirically (a single-column predictive-power probe) or structurally (a deterministic signal the schema profiler has already computed, e.g. a column's values matching an IPv4 pattern), and the verifier can override the LLM's stated category when the evidence disagrees. See `audit_agent/README.md` for the full version history and the specific failure modes (and their fixes) that motivated this design.
+No configuration change is accepted on the language model's classification
+alone. Every leakage claim is corroborated either empirically, by a
+single-column predictive-power probe, or structurally, by a deterministic
+profiler signal such as a column's values matching an IPv4 pattern. The
+verifier can override the model's stated category when the evidence disagrees.
+
+Measured consequence: with the language-model stage removed entirely, the
+pipeline produces byte-identical configurations on all eight benchmarks. The
+verification layer accounts for the agent's measured performance in full.
 
 ---
 
 ## Citation
 
-If you use this code or the accompanying knowledge base, please cite:
+Cite the published conceptual paper:
 
 ```bibtex
 @article{sanober2026idsrecomm,
   author  = {Sanober, Ifrah and Mir, Roohie Naaz},
-  title   = {IDS-ReComm: A Self-Extending, LLM-Augmented Knowledge-Driven
-             Recommendation Framework for Intrusion Detection System
-             Dataset--Model--Feature Configuration},
+  title   = {A Comprehensive Evaluation of {IDS} Datasets and Models with a
+             Derived Framework for Informed Dataset Selection: {IDS-ReComm}},
+  journal = {Advances in Computing and Engineering},
+  volume  = {6},
+  number  = {2},
+  pages   = {288--307},
   year    = {2026},
-  note    = {Manuscript under review}
+  doi     = {10.21622/ACE.2026.06.2.2333}
 }
 ```
 
-See also [`CITATION.cff`](CITATION.cff).
+See [`CITATION.cff`](CITATION.cff).
 
----
+## Licence
 
-## License
-
-MIT License — see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE).
 
 ## Contact
 
-Ifrah Sanober — ifrah_2022phacse007@nitsri.ac.in
-Department of Computer Science and Engineering, National Institute of Technology Srinagar
+Ifrah Sanober, Department of Computer Science and Engineering,
+National Institute of Technology Srinagar — ifrah_2022phacse007@nitsri.ac.in

@@ -1,19 +1,26 @@
+# Pinned to the versions the reported results were produced with.
+# Regenerate on your machine with:  pip freeze > requirements-lock.txt
+#
+# NOTE: the pins below are the floors carried over from the earlier release.
+# Replace each >= with the == version from `pip freeze` on the machine that
+# produced the knowledge base before submission -- see PENDING_UPLOAD.md.
+
 # Core
 pandas>=2.0
 numpy>=1.24
 scikit-learn>=1.3
+scipy>=1.11
 
-# Deep learning (recommendation-engine experiment notebooks)
+# Deep learning (experiment notebooks)
 tensorflow>=2.13
 
 # Imbalance handling
 imbalanced-learn>=0.11
 
-# Notebooks
+# Notebooks and plotting
 jupyter>=1.0
 matplotlib>=3.7
 
-# Audit agent: no extra Python dependency for the LLM call itself
-# (uses the standard library urllib to talk to a local Ollama server).
+# Audit agent: the Ollama call uses only the standard library (urllib).
 # Install Ollama separately: https://ollama.com
 #   ollama pull qwen2.5:14b
