@@ -286,7 +286,8 @@ def parse_llm_response(raw: str, profile: dict, auto_legit=None) -> dict:
     }
 
 
-def audit_schema(profile: dict, model: str = DEFAULT_MODEL, verbose: bool = True) -> dict:
+def audit_schema(profile: dict, model: str = DEFAULT_MODEL, verbose: bool = True,
+                 system: str | None = None) -> dict:
     """End-to-end Stage 2: triage → prompt (suspicious cols only) → LLM → parse.
 
     Only columns that plausibly need semantic judgement are sent to the LLM;
@@ -299,8 +300,19 @@ def audit_schema(profile: dict, model: str = DEFAULT_MODEL, verbose: bool = True
               f"{len(auto_legit)} auto-classified legitimate "
               f"(of {len(profile['columns'])} total)")
     prompt = build_prompt(profile, columns=llm_cols)
-    raw = call_ollama(prompt, model=model)
-    return parse_llm_response(raw, profile, auto_legit=auto_legit)
+    # `system` lets the caller substitute a de-primed prompt. Defaults to the
+    # published SYSTEM_PROMPT, which names 20 of the 23 ground-truth leakage
+    # columns in the evaluation suite and so cannot be used for a detection
+    # measurement -- see prompt_variants.py.
+    raw = call_ollama(prompt, model=model, system=system or SYSTEM_PROMPT)
+    out = parse_llm_response(raw, profile, auto_legit=auto_legit)
+    out["system_prompt_sha256"] = _sha256(system or SYSTEM_PROMPT)
+    return out
+
+
+def _sha256(text: str) -> str:
+    import hashlib
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
 if __name__ == "__main__":

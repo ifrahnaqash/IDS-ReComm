@@ -18,11 +18,26 @@ import numpy as np
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import f1_score
+from sklearn.metrics import f1_score, matthews_corrcoef
 from sklearn.preprocessing import LabelEncoder
 
-STRONG_T = 0.98   # single column F1 above this = empirically label-determining
-WEAK_T = 0.90     # above this = suspicious
+# Probe verdict thresholds, on MCC.
+#
+# These replace F1 thresholds of 0.98 / 0.90. F1 on the positive class is
+# near-ceiling by construction when the positive class is the majority: a
+# constant always-attack predictor scores 2p/(p+1), which is 0.9847 at
+# CICIoT2023's prevalence and 0.9999 at Bot-IoT's, both above the old 0.98
+# cutoff. The probe therefore certified any column on those benchmarks. MCC is
+# 0 for a constant predictor at every prevalence.
+#
+# The values below are set by judgement, not derived, and are kept as module
+# constants so they can be sensitivity-checked.
+STRONG_T = 0.95   # single-column MCC above this = empirically label-determining
+WEAK_T = 0.70     # above this = suspicious
+
+# Retained for reference and reporting: the old F1 cutoffs.
+STRONG_T_F1_LEGACY = 0.98
+WEAK_T_F1_LEGACY = 0.90
 
 # sklearn tree estimators cast X to float32 internally, so any replacement
 # value for inf must be safely inside the float32 range — using float64 limits
@@ -82,15 +97,22 @@ def probe_column(
 
     clf = DecisionTreeClassifier(max_depth=8, random_state=seed)
     clf.fit(Xtr, ytr)
-    f1 = f1_score(yte, clf.predict(Xte), zero_division=0)
+    pred = clf.predict(Xte)
 
-    if f1 >= STRONG_T:
+    # MCC drives the verdict; F1 is kept for continuity and for the record.
+    # A constant predictor scores MCC 0 at any prevalence, where its F1 on the
+    # positive class approaches 1 as prevalence approaches 1.
+    mcc = float(matthews_corrcoef(yte, pred))
+    f1 = float(f1_score(yte, pred, zero_division=0))
+
+    if mcc >= STRONG_T:
         verdict = "label_determining"
-    elif f1 >= WEAK_T:
+    elif mcc >= WEAK_T:
         verdict = "suspicious"
     else:
         verdict = "no_leakage_evidence"
-    return {"f1": round(float(f1), 6), "verdict": verdict}
+    return {"mcc": round(mcc, 6), "f1": round(f1, 6),
+            "metric": "mcc", "verdict": verdict}
 
 
 import re as _re
@@ -118,7 +140,7 @@ _BEHAVIOURAL_NAME_RE = _re.compile(
     r"(count|rate|ratio|mean|std|min|max|var|sum|avg|bytes|pkts|packets|"
     r"flag|flags|duration|len|length|size|load|jit|ttl|window|srv|serror|"
     r"rerror|login|shell|root|compromised|failed|fragment|urgent|hot|"
-    r"num_|_num|per_sec|iat)",
+    r"num_|_num|per_sec|iat|time.?to.?live)",
     _re.IGNORECASE,
 )
 
@@ -253,6 +275,20 @@ def verify_flags(
             else:
                 decision = "DROP_timestamp"
 
+        elif cat == "legitimate" and name_label and not name_behav:
+            # Label-derived NAME evidence proposes on its own, in the same way
+            # structural identifier evidence does above. _LABEL_DERIVED_NAME_RE
+            # matches only names that ARE the attack class/type/category or a
+            # label-assigned metadata score; such a column is not a legitimate
+            # feature whatever the model called it. The behavioural guard keeps
+            # a measurement whose name merely contains a label-ish token (say
+            # `detection_rate`) safe, mirroring the identifier branch.
+            #
+            # Without this, NSL-KDD `level` was unrecoverable: its probe is only
+            # moderate, so the probe could not confirm it, and the name could
+            # not act unless the model proposed first.
+            decision = "DROP_label_metadata"
+
         elif cat == "legitimate" and probe.get("verdict") == "label_determining":
             decision = "WARN_separable_or_missed_leakage"
         else:
@@ -300,4 +336,30 @@ if __name__ == "__main__":
     for r in verify_flags(df, attack, flags):
         p = r["probe"]
         print(f"{r['name']:<18} llm={r['llm_category']:<14} "
-              f"probe_f1={p['f1'] if p else None:<9} → {r['decision']}")
+              f"mcc={p['mcc'] if p else None:<9} f1={p['f1'] if p else None:<9} "
+              f"→ {r['decision']}")
+
+    # ---- the three fixed cases ----------------------------------------
+    print("\n--- FIX 2: name evidence proposes even when the LLM says legitimate ---")
+    for r in verify_flags(df, attack, [{"name": "level", "llm_category": "legitimate"}]):
+        print(f"  level (llm=legitimate) → {r['decision']}   "
+              f"(expect DROP_label_metadata)")
+
+    print("\n--- FIX 3: Time_To_Live is not a timestamp ---")
+    df2 = df.copy()
+    df2["Time_To_Live"] = rng.integers(32, 255, n)
+    for r in verify_flags(df2, attack, [{"name": "Time_To_Live",
+                                         "llm_category": "timestamp"}]):
+        print(f"  Time_To_Live (llm=timestamp) → {r['decision']}   "
+              f"(expect OVERRIDE_timestamp_to_keep)")
+
+    print("\n--- FIX 1: a constant predictor at 97% prevalence ---")
+    nn = 20_000
+    y97 = np.ones(nn, dtype=int)
+    y97[: int(nn * 0.0301)] = 0
+    const = pd.Series(np.ones(nn))          # one value: predicts the majority
+    pr = probe_column(const, y97, seed=0)
+    print(f"  constant column, prevalence {y97.mean():.4f}")
+    print(f"    MCC {pr['mcc']}  F1 {pr['f1']}  verdict {pr['verdict']}")
+    print(f"    (old logic: F1 {pr['f1']} >= {STRONG_T_F1_LEGACY} would have said "
+          f"label_determining)")
