@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "description": "The nine goal profiles used by the recommendation engine. Authoritative definitions are the GOALS and CONSTRAINED dictionaries in recommendation_engine/recommend.py; this file is a machine-readable copy of them.",
+    "epsilon_mcc": 0.05,
+    "see_also": "Table S8 of the manuscript's supplementary material"
+  },
+  "weighted": {
+    "G1": "Detection quality (F1): f1_mean",
+    "G2": "Minimise false negatives: 0.7*recall_mean + 0.3*f1_mean",
+    "G3": "Training efficiency: mcc_mean / max(train_time_s_mean, 0.5)",
+    "G4": "Deployment cost: 0.4*mcc_mean + 0.4*recall_mean + 0.2*(1 - normalised inference time)",
+    "G5": "Prevalence-robust detection: mcc_mean",
+    "G6": "Default: 0.5*mcc_mean + 0.3*recall_mean + 0.2*f1_mean"
+  },
+  "constrained": {
+    "G2c": "Maximise recall_mean subject to precision_mean >= 0.5",
+    "G3c": "Minimise train_time_s_mean among configurations within 0.05 MCC of the dataset best",
+    "G4c": "Minimise infer_time_per_1k_rows_s_mean among configurations within 0.05 MCC of the dataset best"
+  }
+}
