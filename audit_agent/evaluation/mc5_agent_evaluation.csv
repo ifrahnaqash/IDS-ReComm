@@ -1,0 +1,9 @@
+dataset,status,tp,fp,fn,f1,false_positives,false_negatives
+BoT-IoT,ok,7,1,0,0.9333333333333333,seq,
+CIC-IDS2017,ok,0,0,0,,,
+CICIoT2023,ok,0,2,0,0.0,ack_count; number,
+CSE-CIC-IDS2018,ok,4,0,0,1.0,,
+HIKARI-2021,ok,6,0,0,1.0,,
+NSL-KDD,ok,1,0,0,1.0,,
+ToN-IoT,ok,3,0,0,1.0,,
+UNSW-NB15,ok,2,0,0,1.0,,
