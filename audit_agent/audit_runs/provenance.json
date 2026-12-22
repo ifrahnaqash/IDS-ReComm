@@ -1,0 +1,43 @@
+{
+  "run_at_utc": "2026-11-18T11:43:08Z",
+  "seed": 42,
+  "max_sample_rows": 200000,
+  "max_files": 20,
+  "runs": [
+    {
+      "dataset": "Bot-IoT",
+      "arm": "deprimed",
+      "elapsed_s": 194.4,
+      "rows_sampled": 100000,
+      "n_columns": 46,
+      "label_col": "attack",
+      "label_map": "direct",
+      "n_sent_to_llm": 11,
+      "n_auto_legitimate": 34,
+      "n_unclassified_defaulted": 0,
+      "system_prompt_sha256": "6ff1a8ce9c01f58e",
+      "n_drop": 9,
+      "n_cat": 3,
+      "leakage_columns": [
+        "category",
+        "daddr",
+        "ltime",
+        "pkSeqID",
+        "saddr",
+        "seq",
+        "stime",
+        "subcategory"
+      ],
+      "ollama_version": "ollama version is 0.40.13",
+      "model": "qwen2.5:14b",
+      "model_digest": "7cdf5a0187d5",
+      "prompt_clean_detection_targets": true,
+      "prompt_advisory_overlap": [
+        "flag",
+        "protocol",
+        "service",
+        "state"
+      ]
+    }
+  ]
+}
