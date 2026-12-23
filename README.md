@@ -86,7 +86,7 @@ IDS-ReComm/
 │   ├── dtype_consistency_check.py         dtype unification
 │   └── cic2017_*.py                       CICFlowMeter checks
 ├── experiments/              Per-dataset experiment notebooks (8)
-├── figures/                  Manuscript figures; ace_paper/ holds the old set
+├── figures/                  The three manuscript figures, numbered as they render
 └── sample_audit_outputs/     Real agent outputs referenced in the paper
 ```
 
