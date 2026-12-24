@@ -1,27 +1,16 @@
 {
   "DATASET": "CICIoT2023",
+  "PROMPT_ARM": "deprimed",
   "LABEL_COL": "Label",
+  "llm_off": false,
   "LABEL_MAP": "benign_zero",
   "BENIGN_TOKEN": null,
   "DROP_COLS": [
     "LLC",
-    "Max",
-    "Min",
-    "Number",
-    "Time_To_Live",
-    "Tot size",
-    "ack_count",
-    "ack_flag_number"
+    "Tot size"
   ],
   "CAT_COLS": [],
-  "leakage_columns": [
-    "Max",
-    "Min",
-    "Number",
-    "Time_To_Live",
-    "ack_count",
-    "ack_flag_number"
-  ],
+  "leakage_columns": [],
   "duplicate_columns": [
     {
       "column": "LLC",
@@ -34,40 +23,12 @@
       "basis": "identical_values"
     }
   ],
-  "verifier_rejected_llm_flags": [],
-  "warnings_for_human_review": [
-    "ARP",
-    "AVG",
-    "DHCP",
-    "DNS",
-    "HTTP",
-    "HTTPS",
-    "Header_Length",
-    "IAT",
-    "ICMP",
-    "IGMP",
-    "IPv",
-    "IRC",
-    "LLC",
-    "Protocol Type",
-    "Rate",
-    "SMTP",
-    "SSH",
-    "Std",
-    "TCP",
-    "Telnet",
-    "Tot size",
-    "Tot sum",
-    "UDP",
-    "Variance",
-    "cwr_flag_number",
-    "ece_flag_number",
-    "fin_count",
-    "fin_flag_number",
-    "psh_flag_number",
-    "rst_count",
-    "rst_flag_number",
-    "syn_count",
-    "syn_flag_number"
+  "verifier_rejected_llm_flags": [
+    "Number",
+    "ack_count"
+  ],
+  "warnings_for_human_review": [],
+  "identifier_overrides_to_keep": [
+    "Time_To_Live"
   ]
 }
