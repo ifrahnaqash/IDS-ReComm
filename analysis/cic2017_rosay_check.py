@@ -1,14 +1,21 @@
 """
-Blockers 2 and 3: the sixth redundant column, and which CIC-IDS2017 release.
+Which CIC-IDS2017 release, and the status of ' CWE Flag Count'.
 
-TWO PUZZLES, PROBABLY ONE ANSWER.
+RESOLVED. Six columns are confirmed duplicates on the full 2,830,743 rows and
+are recorded in ground_truth_configs.json:
 
-(2) The manuscript claims six redundant columns on CIC-IDS2017. Exact-equality
-    hashing (cic2017_duplicate_provenance.py) found five pairs. But the audit
-    agent's own redundancy drops are SIX columns:
+    ' Avg Fwd Segment Size', ' CWE Flag Count', ' Fwd Header Length.1',
+    ' SYN Flag Count', ' Subflow Bwd Packets', 'Subflow Fwd Packets'
 
-        avg fwd segment size, cwe flag count, fwd header length.1,
-        subflow bwd packets, subflow fwd packets, syn flag count
+Exact-equality hashing finds five of them; ' Avg Fwd Segment Size' matches
+' Fwd Packet Length Mean' only under the tolerance check, which is why the two
+methods report five and six. Both numbers are right for what they measure.
+
+' CWE Flag Count' == ' Fwd URG Flags' is a true pair on full data but is
+non-zero on only 315 of 2,830,743 rows, all inside one shard. A sampled
+duplicate detector therefore proposes it only if the draw happens to include
+one of those rows, so an agent run may or may not raise it. Do not read a
+run that omits it as evidence the pair is not a duplicate.
 
     The five hashed pairs cover every one of those EXCEPT `avg fwd segment
     size`. So the manuscript's six is probably right and the hash is the

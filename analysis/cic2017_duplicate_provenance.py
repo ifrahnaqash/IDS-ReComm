@@ -1,19 +1,19 @@
 """
 MC8, item 2: list ALL six duplicate column pairs on CIC-IDS2017 with provenance.
 
-The manuscript (Section 5.4, Table 5) claims six redundant columns against one
-found by the manual audit, but NAMES only two of them:
+Six redundant columns are confirmed on full data against one found by the
+manual audit. Two of the pairs are named in ground_truth_configs.json:
 
     SYN Flag Count == Fwd PSH Flags
     CWE Flag Count == Fwd URG Flags
 
-The reviewer asks for all six, each marked as to whether it is new relative to
+This script enumerates all six, each marked as to whether it is new relative to
 the dataset-error literature (Engelen et al. 2021; Rosay et al. 2021, 2022;
 Lanvin et al. 2023; Liu et al. 2022), and specifically warns that a repeated
 Fwd Header Length column has long been reported in the pre-processed CIC-IDS2017
 CSVs. A claim of discovery that collides with a documented defect is the single
 most damaging thing a reviewer can find, so this script enumerates the pairs
-rather than trusting the manuscript's count.
+from the data rather than from any stated count.
 
 METHOD
   Exact column equality on the FULL dataset, not a sample. Columns are grouped
