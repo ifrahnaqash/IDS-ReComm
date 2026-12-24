@@ -92,6 +92,10 @@ IDS-ReComm/
 
 ---
 
+Notebook outputs are stripped. The committed results are the CSVs under
+`analysis/` and `knowledge_base/`, which the notebooks regenerate.
+
+----
 ## Reproducing the results
 
 ### Audit agent
