@@ -7,13 +7,18 @@ gt_path = Path("ground_truth_configs.json")
 gt = json.load(open(gt_path))
 
 # 7 duplicates confirmed genuine on full 2.8M rows (5 exact + 2 float-identical)
+# The six columns confirmed on all 2,830,743 rows of the MachineLearningCVE
+# release. ' Subflow Fwd Bytes' was listed here previously and is NOT confirmed:
+# one row differs by a genuine ~30000 value, not by float precision.
+# ' ECE Flag Count' is likewise rejected, on three rows differing 1 against 0.
+# Both reproduce from confirm_duplicates.py. Running this script must leave
+# ground_truth_configs.json unchanged; if it does not, something upstream moved.
 CONFIRMED_REDUNDANCY = [
     "Subflow Fwd Packets",
     " Subflow Bwd Packets",
     " SYN Flag Count",
     " CWE Flag Count",
     " Fwd Header Length.1",
-    " Subflow Fwd Bytes",
     " Avg Fwd Segment Size",
 ]
 

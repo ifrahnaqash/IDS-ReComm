@@ -17,14 +17,15 @@ is the ground truth the agent is scored against, predates the agent and is
 unchanged by this edit. Redundancy is scored separately and reported with its
 own interval.
 
-## Open discrepancy
+## Resolved: the redundancy count is 6
 
-The script's `CONFIRMED_REDUNDANCY` list has **7** entries. The committed
-`ground_truth_configs.json` has **6**, and the manuscript reports 6 confirmed
-of 8 proposed (precision 0.750). The extra entry in the script is
-` Subflow Fwd Bytes`.
+`update_gt_cicids.py` previously listed **7** `CONFIRMED_REDUNDANCY` entries
+while the committed `ground_truth_configs.json` holds **6**. The extra entry,
+` Subflow Fwd Bytes`, was *rejected* on full data: one row differs by a genuine
+~30000 value rather than by float precision. ` ECE Flag Count` was rejected the
+same way, on three rows differing 1 against 0. Both rejections reproduce
+exactly from `confirm_duplicates.py` on the eight-file `MachineLearningCVE`
+release.
 
-**Running this script would overwrite the JSON with 7 and break agreement with
-the reported precision.** Resolve before submission: either correct the
-script's list to the 6 that were confirmed, or establish that 7 is right and
-update the manuscript.
+The script's list has been corrected to the 6 confirmed columns, so running it
+now reproduces the committed JSON instead of overwriting it.
