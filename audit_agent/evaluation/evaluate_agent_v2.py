@@ -31,9 +31,16 @@ WHAT THIS DOES THAT THE OLD EVALUATOR DID NOT
 
 4. Reports macro under every defensible denominator rather than picking one.
 
-5. Supports adjudication sensitivity. Pass --adjudicate to reclassify a
-   disputed column and see the effect, so a second annotator's decision can be
-   reported alongside the original rather than silently replacing it.
+5. Supports a sensitivity check on a disputed column. Pass --adjudicate to
+   move a column into the ground truth and see the effect.
+
+   NO REPORTED FIGURE USES THIS FLAG. Every precision, recall and F1 in the
+   paper is scored against the frozen pre-agent ground truth exactly as
+   committed. Amending that ground truth with a column the agent itself raised
+   would make the denominator depend on the system being scored, which is why
+   Bot-IoT's 'seq' stays a false positive in the headline numbers even though
+   the dataset's own documentation describes it as a collection artefact.
+   The flag exists so a reader can quantify that choice, not to replace it.
 
 RESAMPLING UNIT
   The bootstrap resamples COLUMN DECISIONS, not datasets. With eight datasets
