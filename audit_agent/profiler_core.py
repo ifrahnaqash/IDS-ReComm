@@ -278,10 +278,14 @@ def _resolve_csv_paths(path: str) -> list[str]:
     import os
 
     if os.path.isdir(path):
-        files = sorted(
+        # set(): on a case-insensitive filesystem (Windows) both patterns match
+        # the same files, and concatenating them listed every file twice, which
+        # doubled the row count and halved every unique-value ratio. On a
+        # case-sensitive filesystem they are disjoint and both are kept.
+        files = sorted(set(
             glob.glob(os.path.join(path, "*.csv"))
             + glob.glob(os.path.join(path, "*.CSV"))
-        )
+        ))
         if not files:
             raise FileNotFoundError(f"No CSV files found in directory: {path}")
         return files
