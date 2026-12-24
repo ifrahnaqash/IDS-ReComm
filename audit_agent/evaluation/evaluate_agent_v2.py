@@ -280,8 +280,15 @@ def main() -> None:
     if not gp.exists():
         sys.exit(f"{gp} not found (run_audit_batch.py --make-ground-truth)")
     g = json.loads(gp.read_text())
+    # ground_truth_configs.json keys its map "datasets"; the file written by
+    # run_audit_batch.py --make-ground-truth keys it "per_dataset". Accept both
+    # so the released ground truth is runnable as shipped.
+    block = g.get("per_dataset") or g.get("datasets")
+    if block is None:
+        sys.exit(f"{gp} has neither a 'per_dataset' nor a 'datasets' key; "
+                 f"top-level keys are {list(g)}")
     gt = {ds: {c.strip().lower() for c in (v.get("leakage_cols") or [])}
-          for ds, v in g["per_dataset"].items()}
+          for ds, v in block.items()}
 
     adj: dict[str, set] = {}
     for item in a.adjudicate:

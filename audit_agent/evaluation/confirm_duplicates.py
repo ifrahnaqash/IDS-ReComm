@@ -39,7 +39,11 @@ def load_full(path: str) -> pd.DataFrame:
     shared schema."""
     p = Path(path)
     if p.is_dir():
-        files = sorted(glob.glob(str(p / "*.csv")) + glob.glob(str(p / "*.CSV")))
+        # set(): on a case-insensitive filesystem (Windows) both patterns
+        # match the same files, and concatenating them listed every file
+        # twice. On a case-sensitive one they are disjoint and both are kept.
+        files = sorted(set(glob.glob(str(p / "*.csv"))
+                           + glob.glob(str(p / "*.CSV"))))
         frames, ref = [], None
         for f in files:
             d = pd.read_csv(f, low_memory=False)
