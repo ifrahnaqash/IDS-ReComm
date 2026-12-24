@@ -1,0 +1,41 @@
+{
+  "DATASET": "HIKARI-2021",
+  "PROMPT_ARM": "deprimed",
+  "LABEL_COL": "Label",
+  "llm_off": false,
+  "LABEL_MAP": "direct",
+  "BENIGN_TOKEN": null,
+  "DROP_COLS": [
+    "Unnamed: 0",
+    "Unnamed: 0.1",
+    "originh",
+    "responh",
+    "traffic_category",
+    "uid"
+  ],
+  "CAT_COLS": [],
+  "leakage_columns": [
+    "Unnamed: 0",
+    "Unnamed: 0.1",
+    "originh",
+    "responh",
+    "traffic_category",
+    "uid"
+  ],
+  "duplicate_columns": [
+    {
+      "column": "Unnamed: 0.1",
+      "duplicate_of": "Unnamed: 0",
+      "basis": "name_suffix"
+    }
+  ],
+  "verifier_rejected_llm_flags": [],
+  "warnings_for_human_review": [],
+  "identifier_overrides_to_keep": [
+    "idle.avg",
+    "idle.max",
+    "idle.min",
+    "idle.std",
+    "idle.tot"
+  ]
+}

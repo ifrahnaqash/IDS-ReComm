@@ -1,0 +1,61 @@
+{
+  "DATASET": "CIC-IDS2017",
+  "PROMPT_ARM": "deprimed",
+  "LABEL_COL": "Label",
+  "llm_off": false,
+  "LABEL_MAP": "benign_zero",
+  "BENIGN_TOKEN": null,
+  "DROP_COLS": [
+    " Avg Fwd Segment Size",
+    " ECE Flag Count",
+    " Fwd Header Length.1",
+    " SYN Flag Count",
+    " Subflow Bwd Packets",
+    " Subflow Fwd Bytes",
+    "Subflow Fwd Packets"
+  ],
+  "CAT_COLS": [],
+  "leakage_columns": [],
+  "duplicate_columns": [
+    {
+      "column": "Subflow Fwd Packets",
+      "duplicate_of": " Total Fwd Packets",
+      "basis": "identical_values"
+    },
+    {
+      "column": " Subflow Bwd Packets",
+      "duplicate_of": " Total Backward Packets",
+      "basis": "identical_values"
+    },
+    {
+      "column": " Subflow Fwd Bytes",
+      "duplicate_of": "Total Length of Fwd Packets",
+      "basis": "identical_values"
+    },
+    {
+      "column": " Avg Fwd Segment Size",
+      "duplicate_of": " Fwd Packet Length Mean",
+      "basis": "identical_values"
+    },
+    {
+      "column": " SYN Flag Count",
+      "duplicate_of": "Fwd PSH Flags",
+      "basis": "identical_values"
+    },
+    {
+      "column": " Fwd Header Length.1",
+      "duplicate_of": " Fwd Header Length",
+      "basis": "identical_values"
+    },
+    {
+      "column": " ECE Flag Count",
+      "duplicate_of": " RST Flag Count",
+      "basis": "identical_values"
+    }
+  ],
+  "verifier_rejected_llm_flags": [],
+  "warnings_for_human_review": [],
+  "identifier_overrides_to_keep": [
+    "Idle Mean"
+  ]
+}

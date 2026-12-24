@@ -1,0 +1,54 @@
+{
+  "DATASET": "ToN-IoT",
+  "PROMPT_ARM": "deprimed",
+  "LABEL_COL": "label",
+  "llm_off": false,
+  "LABEL_MAP": "direct",
+  "BENIGN_TOKEN": null,
+  "DROP_COLS": [
+    "dst_ip",
+    "src_ip",
+    "ssl_issuer",
+    "type"
+  ],
+  "CAT_COLS": [
+    "conn_state",
+    "dns_AA",
+    "dns_RA",
+    "dns_RD",
+    "dns_query",
+    "dns_rejected",
+    "http_method",
+    "http_orig_mime_types",
+    "http_resp_mime_types",
+    "http_trans_depth",
+    "http_uri",
+    "http_user_agent",
+    "http_version",
+    "proto",
+    "service",
+    "ssl_cipher",
+    "ssl_established",
+    "ssl_resumed",
+    "ssl_subject",
+    "ssl_version",
+    "weird_addl",
+    "weird_name",
+    "weird_notice"
+  ],
+  "leakage_columns": [
+    "dst_ip",
+    "src_ip",
+    "type"
+  ],
+  "duplicate_columns": [
+    {
+      "column": "ssl_issuer",
+      "duplicate_of": "ssl_subject",
+      "basis": "identical_values"
+    }
+  ],
+  "verifier_rejected_llm_flags": [],
+  "warnings_for_human_review": [],
+  "identifier_overrides_to_keep": []
+}
