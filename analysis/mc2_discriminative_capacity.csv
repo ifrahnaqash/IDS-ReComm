@@ -1,0 +1,9 @@
+dataset,prevalence,n,pr_ceil,pr_range,apg_ceil,apg_range,prben_ceil,prben_range,mcc_ceil,mcc_range,bacc_range,verdict
+HIKARI-2021,0.072323,180,0,0.3617,0,0.3899,0,0.0575,0,0.3981,0.3434,neither saturated                -> discriminating
+CSE-CIC-IDS2018,0.112816,126,0,0.72,0,0.8116,0,0.05,0,0.5852,0.2625,neither saturated                -> discriminating
+CIC-IDS2017,0.168842,180,0,0.7605,0,0.915,25,0.1098,0,0.7164,0.3265,neither saturated                -> discriminating
+UNSW-NB15,0.365992,180,0,0.4767,0,0.7519,0,0.1258,0,0.2178,0.1285,neither saturated                -> discriminating
+NSL-KDD,0.569185,180,0,0.1445,0,0.3354,0,0.2994,0,0.164,0.089,neither saturated                -> discriminating
+ToN-IoT,0.771332,180,18,0.1737,9,0.7597,0,0.5555,0,0.5215,0.3536,neither saturated                -> discriminating
+CICIoT2023,0.969902,180,9,0.008,0,0.2657,0,0.348,0,0.3004,0.2188,neither saturated                -> discriminating
+Bot-IoT,0.999871,162,162,0.0001,95,0.7278,4,0.7222,2,1.0,0.5,neither saturated                -> discriminating
