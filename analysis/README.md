@@ -69,3 +69,15 @@ feature set it determines `Label`, no two feature-identical rows can disagree,
 and every column set returns zero contradictions. The frozen drop lists in
 `ground_truth_configs.json` exclude it; anything recomputing these figures from
 scratch must too.
+
+### Scenario names in `lodo_robustness.csv`
+
+`superseded_*` rows re-run the verdict with a dataset property set back to a
+value that `dataset_properties.csv` has since replaced, so the cost of the
+old figures stays visible. They are not corrections; `all_superseded` applies
+every one at once. `baseline` reproduces `lodo.py` exactly.
+
+`mc2_discriminative_capacity.csv` is measured **per run** (`n` = 180, 162 or
+126), while Table 4 of the paper is over **configuration means** over rankable
+configurations (60, 48 or 42). The ceiling counts agree; the ranges differ by
+design. `knowledge_base/README.md` sets out the distinction.
