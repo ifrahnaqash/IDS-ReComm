@@ -20,7 +20,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# recommend.py lives in ../recommendation_engine and dataset_properties.csv and
+# kb_configs.csv in ../knowledge_base, so both are added here. Without this the
+# script cannot run from the repository as laid out.
+_here = Path(__file__).resolve().parent
+for _p in (_here, _here.parent / "recommendation_engine"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from recommend import GOALS, CONSTRAINED, validity_gate, stage_b  # noqa: E402
 from lodo import dataset_vectors, config_key, lookup, best_available  # noqa: E402
 

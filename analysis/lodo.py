@@ -50,7 +50,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+# recommend.py lives in ../recommendation_engine and dataset_properties.csv and
+# kb_configs.csv in ../knowledge_base, so both are added here. Without this the
+# script cannot run from the repository as laid out.
+_here = Path(__file__).resolve().parent
+for _p in (_here, _here.parent / "recommendation_engine"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from recommend import GOALS, CONSTRAINED, validity_gate, stage_b  # noqa: E402
 
 # Properties usable for transfer: all knowable before any model is trained on D.
@@ -208,7 +214,11 @@ def main() -> None:
         print(f"  always-RF BEATS the recommender by {rec - rf:.4f} mean MCC.")
         print(f"  The recommender wins on only {wins} of {len(R)} datasets.")
         print("  This is a negative result and belongs in the paper, not a drawer:")
-        print("  with 960 runs behind it the engine does not outperform 'use")
+        # Derived from the knowledge base rather than hardcoded: the figure read
+        # "960 runs" against an earlier grid and disagreed with the paper's
+        # 1,368 (456 configurations x 3 seeds) once the grid was finalised.
+        print(f"  with {len(cfg) * 3:,} runs behind it the engine does not "
+              f"outperform 'use")
         print("  Random Forest'. The defensible contribution is then the knowledge")
         print("  base and the audit agent, not the ranking engine.")
 
