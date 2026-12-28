@@ -6,7 +6,7 @@ from pathlib import Path
 gt_path = Path("ground_truth_configs.json")
 gt = json.load(open(gt_path))
 
-# 7 duplicates confirmed genuine on full 2.8M rows (5 exact + 2 float-identical)
+# 6 duplicates confirmed genuine on full 2.8M rows (5 exact + 1 float-identical) 
 # The six columns confirmed on all 2,830,743 rows of the MachineLearningCVE
 # release. ' Subflow Fwd Bytes' was listed here previously and is NOT confirmed:
 # one row differs by a genuine ~30000 value, not by float precision.
