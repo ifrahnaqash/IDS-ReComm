@@ -4,18 +4,21 @@ A knowledge-driven recommendation engine for intrusion-detection
 dataset–model–feature selection, and an LLM-augmented dataset audit agent that
 extends its knowledge base.
 
-This repository supports two papers.
+This repository holds the **integrity study**: a knowledge base of 1,368 runs
+across eight benchmarks, the audit agent that located the findings, and the
+recommendation engine measured against it.
 
-This repository holds the **implementation study**: a knowledge base of 1,368
-runs across eight benchmarks, the recommendation engine measured against it, and
-the audit agent.
-
-The earlier evaluation paper has its own repository.
+Two related papers by the same authors have their own repositories.
 
 | Paper | Repository |
 |---|---|
 | Sanober & Mir, *A Comprehensive Evaluation of IDS Datasets and Models with a Derived Framework for Informed Dataset Selection: IDS-ReComm*, Advances in Computing and Engineering 6(2):288–307, 2026. [doi:10.21622/ACE.2026.06.2.2333](https://doi.org/10.21622/ACE.2026.06.2.2333) | [ids-recomm-evaluation](https://github.com/ifrahnaqash/ids-recomm-evaluation) |
-| The implementation study described below | this repository |
+| The integrity study described below | this repository |
+| Sanober & Mir, *What actually inflates intrusion-detection benchmark scores: shipped columns and published partitions, not duplicate records* (under submission) | separate repository — see that paper |
+
+The third paper characterises HIKARI-2021's index-column leakage causally and
+measures the CSE-CIC-IDS2018 capture-schedule leak. This repository records
+both as observations only; the mechanisms are established there.
 
 The two studies use different grids and are not comparable run for run. The
 earlier one covers four datasets, ten models, six configurations and five seeds,
@@ -25,26 +28,44 @@ MCC as its primary metric for the reason set out in the paper.
 
 ---
 
-## What the implementation paper measures
+## What the paper reports
 
 A knowledge base of **1,368 runs over 456 configurations** (450 rankable after
 a validity gate), spanning **eight benchmarks**, **ten model families**, three
 feature regimes, two balancing strategies and three seeds per configuration.
 
-Three results come out of it:
+Five findings come out of it:
 
-1. **Apparent benchmark saturation under PR-AUC is a prevalence artefact.** On
-   Bot-IoT all 162 runs sit at the PR-AUC ceiling, spanning 0.0001, while the
-   same benchmark's 48 rankable configurations span 0.4590 under MCC.
-2. **Cross-dataset configuration transfer does not beat a fixed rule.** Mean
-   leave-one-dataset-out regret is 0.0197 MCC for the recommender against
-   0.0089 for always using a random forest on all features without resampling.
-   An oracle donor choice reaches 0.0038, so the evidence base holds the
-   information and the selection function fails to retrieve it.
-3. **The language-model stage has no measurable marginal contribution here.**
-   The agent recovers all 23 leakage columns in a frozen manual audit plus one
-   the audit missed, but an LLM-off arm reproduces its output byte-identically
-   on all eight benchmarks.
+1. **A benchmark's attainable ceiling is computable from label contradictions
+   alone**, before any model is fitted. HIKARI-2021 is bounded at 0.9382
+   accuracy and 0.6981 MCC because 34,246 of its 484,674 distinct feature
+   vectors carry more than one label; the best of 180 configurations reaches
+   76.0% of that maximum. Two benchmarks have no contradictory rows and are
+   unbounded.
+2. **One duplicate pair reported in the literature does not reproduce, and the
+   reason is an off-by-one.** On CIC-IDS2017, `Average Packet Size` and
+   `Packet Length Mean` differ on 2,473,618 rows (87.4%), and on every one of
+   them the ratio is (n+1)/n for the flow's packet count. `Packet Length Mean`
+   divides by one packet too many: a 33% error at two packets.
+3. **A duplicate rate needs four specifications to be reproducible** — column
+   set, partition, counting convention, dtype unification. Hashing UNSW-NB15's
+   released 45 columns gives 0.0000; hashing its 42 modelled columns gives
+   0.3976.
+4. **Two integrity findings for which no prior report was found.** 610 rows of
+   NSL-KDD's official test file appear verbatim in its training file, and
+   CICIoT2023 is 23.78% duplicated within shards but 51.04% across the full
+   release — a gap no per-shard sampling scheme can see.
+5. **The instrument is measured, not assumed.** The audit agent recovers all 23
+   leakage columns in a frozen pre-agent manual audit plus one the audit
+   missed, and an LLM-off arm reproduces its output byte-identically on all
+   eight benchmarks, so the deterministic layer accounts for its performance in
+   full.
+
+Two further results are reported as properties of the apparatus: apparent
+PR-AUC saturation is a prevalence artefact (Bot-IoT's 162 runs span 0.0001
+under PR-AUC and 0.4590 under MCC), and the recommender does not beat a fixed
+rule (0.0197 against 0.0089 mean leave-one-dataset-out regret, oracle donor
+0.0038).
 
 ---
 
@@ -77,11 +98,11 @@ IDS-ReComm/
 │   ├── sensitivity.py          Dirichlet weight perturbation
 │   └── IDS-ReComm.ipynb
 ├── analysis/                 Every measurement reported in the paper
-│   ├── lodo.py, lodo_robustness.py        Section 5.2
-│   ├── mc2_saturation.py                  Section 5.1
-│   ├── hikari_label_ceiling.py            Section 5.6
-│   ├── ciciot2023_full_duplicate_rate.py  Section 5.5
-│   ├── measure_duplicate_rates_final.py   Section 5.5
+│   ├── hikari_label_ceiling.py            Section 5.1
+│   ├── ciciot2023_full_duplicate_rate.py  Section 5.2
+│   ├── measure_duplicate_rates_final.py   Section 5.2
+│   ├── mc2_saturation.py                  Section 5.5
+│   ├── lodo.py, lodo_robustness.py        Section 5.6
 │   ├── dup_convention_check.py            counting conventions
 │   ├── dtype_consistency_check.py         dtype unification
 │   └── cic2017_*.py                       CICFlowMeter checks
@@ -92,10 +113,6 @@ IDS-ReComm/
 
 ---
 
-Notebook outputs are stripped. The committed results are the CSVs under
-`analysis/` and `knowledge_base/`, which the notebooks regenerate.
-
-----
 ## Reproducing the results
 
 ### Audit agent
@@ -141,8 +158,16 @@ python recommendation_engine/recommend.py --goal G5 --top 5
 python analysis/lodo.py --goal G5
 ```
 
-Both read `knowledge_base/kb_configs.csv`. See **PENDING_UPLOAD.md** for the
-data files not yet in this repository.
+Both read `knowledge_base/kb_configs.csv`. See **RELEASE_NOTES.md** for known
+issues and for data files not yet in this repository.
+
+### Attainable ceilings
+
+`analysis/hikari_label_ceiling.py` computes the bound of Section 5.1 for
+HIKARI-2021. The same procedure applies to any benchmark: group rows by the
+modelled feature vector with the label excluded, sum the group size minus the
+largest per-label count over contradicted groups, and divide by the row count.
+Bot-IoT and ToN-IoT have no contradicted groups and are unbounded.
 
 ---
 
